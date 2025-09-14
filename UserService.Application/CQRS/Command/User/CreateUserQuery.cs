@@ -1,9 +1,4 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UserService.Application.Dto;
 using UserService.Domain.DB.Sql;
 using UserService.Infrastructure.DbContexts;
@@ -35,6 +30,7 @@ namespace UserService.Application.CQRS.Command.Users
                 Email = request.Email,
                 PasswordHash = request.Password, 
                 CreatedAt = DateTime.UtcNow,
+                UserRole = UserRole.User,
                 Profile = new UserProfile
                 {
                     UserId = userId,

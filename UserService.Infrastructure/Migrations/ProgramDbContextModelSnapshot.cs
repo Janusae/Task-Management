@@ -43,6 +43,9 @@ namespace UserService.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserRole")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
@@ -57,7 +60,8 @@ namespace UserService.Infrastructure.Migrations
                             CreatedAt = new DateTime(2025, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@example.com",
                             PasswordHash = "hashedpassword",
-                            UserName = "Admin"
+                            UserName = "Admin",
+                            UserRole = 0
                         });
                 });
 

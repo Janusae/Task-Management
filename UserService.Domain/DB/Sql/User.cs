@@ -9,5 +9,13 @@
         public DateTime CreatedAt { get; set; }
 
         public UserProfile? Profile { get; set; }
+        public UserRole UserRole { get; set; }
+
+    }
+    public enum UserRole
+    {
+        User , 
+        Admin
+
     }
 }
